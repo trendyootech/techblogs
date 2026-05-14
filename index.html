@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TrendyooTech – Your Tech Universe</title>
+<meta name="description" content="Latest in AI, Web Dev, Cloud, Cybersecurity and Open Source at TrendyooTech."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#07080F;
+  --bg2:#0E0F1A;
+  --bg3:#13152A;
+  --accent:#00CFFF;
+  --accent2:#7B61FF;
+  --green:#00E5A0;
+  --red:#FF4D6D;
+  --amber:#FFB800;
+  --text:#EEF0F8;
+  --muted:#7A7E99;
+  --border:#1E2038;
+  --card:#0F1120;
+  --radius:12px;
+  --font-head:'Syne',sans-serif;
+  --font-body:'Manrope',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.7;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+
+/* ---------- NAV ---------- */
+nav{position:sticky;top:0;z-index:100;background:rgba(7,8,15,0.85);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:0 5%;}
+.nav-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.logo{font-family:var(--font-head);font-weight:800;font-size:1.35rem;letter-spacing:-0.03em;}
+.logo span{color:var(--accent);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-size:.88rem;font-weight:500;color:var(--muted);transition:color .2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-cta{background:var(--accent);color:#07080F;font-family:var(--font-head);font-weight:700;font-size:.82rem;padding:9px 20px;border-radius:8px;letter-spacing:.03em;transition:opacity .2s;}
+.nav-cta:hover{opacity:.85;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s;}
+.mobile-menu{display:none;background:var(--bg2);border-bottom:1px solid var(--border);padding:16px 5% 24px;}
+.mobile-menu a{display:block;padding:10px 0;font-size:.95rem;color:var(--muted);border-bottom:1px solid var(--border);}
+.mobile-menu a:last-child{border-bottom:none;}
+.mobile-menu.open{display:block;}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:100px 5% 80px;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 60% 30%, rgba(0,207,255,.07) 0%, transparent 70%), radial-gradient(ellipse 50% 50% at 20% 80%, rgba(123,97,255,.06) 0%, transparent 70%);}
+.hero-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(0,207,255,.1);border:1px solid rgba(0,207,255,.2);color:var(--accent);font-size:.78rem;font-weight:600;padding:5px 14px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px;}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:var(--font-head);font-weight:800;font-size:clamp(2.4rem,4vw,3.6rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:20px;}
+.hero h1 .line-accent{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-desc{font-size:1.05rem;color:var(--muted);line-height:1.75;margin-bottom:36px;max-width:480px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{background:var(--accent);color:#07080F;font-family:var(--font-head);font-weight:700;font-size:.9rem;padding:13px 28px;border-radius:10px;transition:all .2s;letter-spacing:.02em;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,207,255,.3);}
+.btn-secondary{border:1px solid var(--border);color:var(--text);font-family:var(--font-head);font-weight:600;font-size:.9rem;padding:13px 28px;border-radius:10px;transition:all .2s;}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.hero-stats{display:flex;gap:32px;margin-top:40px;}
+.stat-num{font-family:var(--font-head);font-size:1.6rem;font-weight:800;color:var(--text);}
+.stat-label{font-size:.78rem;color:var(--muted);margin-top:2px;}
+.hero-featured{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .3s;}
+.hero-featured:hover{transform:translateY(-4px);}
+.feat-img{height:200px;background:linear-gradient(135deg,#0d1b3e,#0a2a2a);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.feat-img-pattern{position:absolute;inset:0;opacity:.15;background-image:radial-gradient(circle, var(--accent) 1px, transparent 1px);background-size:24px 24px;}
+.feat-img-icon{font-size:4rem;z-index:1;}
+.feat-body{padding:24px;}
+.feat-meta{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.tag{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase;}
+.tag-ai{background:rgba(0,229,160,.12);color:var(--green);}
+.tag-web{background:rgba(0,207,255,.12);color:var(--accent);}
+.tag-cloud{background:rgba(123,97,255,.12);color:var(--accent2);}
+.tag-sec{background:rgba(255,77,109,.12);color:var(--red);}
+.tag-oss{background:rgba(255,184,0,.12);color:var(--amber);}
+.feat-date{font-size:.78rem;color:var(--muted);}
+.feat-body h2{font-family:var(--font-head);font-weight:700;font-size:1.2rem;line-height:1.35;margin-bottom:10px;letter-spacing:-.01em;}
+.feat-body p{font-size:.88rem;color:var(--muted);line-height:1.65;}
+.read-more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:.83rem;font-weight:600;color:var(--accent);transition:gap .2s;}
+.read-more:hover{gap:10px;}
+.read-more::after{content:'→';}
+
+/* ---------- SECTIONS ---------- */
+section{padding:70px 5%;}
+.section-inner{max-width:1180px;margin:0 auto;}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px;}
+.section-title{font-family:var(--font-head);font-size:1.7rem;font-weight:800;letter-spacing:-.03em;}
+.section-title span{color:var(--accent);}
+.section-sub{font-size:.85rem;color:var(--muted);margin-top:6px;}
+.view-all{font-size:.82rem;font-weight:600;color:var(--accent);border:1px solid rgba(0,207,255,.3);padding:8px 18px;border-radius:8px;transition:all .2s;}
+.view-all:hover{background:rgba(0,207,255,.1);}
+
+/* ---------- BLOG GRID ---------- */
+.posts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.post-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .3s;display:flex;flex-direction:column;}
+.post-card:hover{transform:translateY(-5px);border-color:rgba(0,207,255,.3);box-shadow:0 20px 40px rgba(0,0,0,.4);}
+.post-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;position:relative;overflow:hidden;}
+.thumb-ai{background:linear-gradient(135deg,#0a1f12,#061a1a);}
+.thumb-web{background:linear-gradient(135deg,#0a0f25,#0a1c25);}
+.thumb-cloud{background:linear-gradient(135deg,#100a25,#1a0a25);}
+.thumb-sec{background:linear-gradient(135deg,#1a070d,#0f0a15);}
+.thumb-oss{background:linear-gradient(135deg,#1a130a,#150f07);}
+.thumb-linux{background:linear-gradient(135deg,#0d1a0d,#0a0f0a);}
+.thumb-pattern{position:absolute;inset:0;opacity:.1;background-image:linear-gradient(45deg,rgba(255,255,255,.05) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.05) 75%), linear-gradient(45deg,rgba(255,255,255,.05) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.05) 75%);background-size:20px 20px;background-position:0 0,10px 10px;}
+.post-body{padding:20px;flex:1;display:flex;flex-direction:column;}
+.post-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.post-date{font-size:.75rem;color:var(--muted);}
+.post-body h3{font-family:var(--font-head);font-weight:700;font-size:1.05rem;line-height:1.35;margin-bottom:8px;letter-spacing:-.01em;}
+.post-body p{font-size:.83rem;color:var(--muted);line-height:1.6;flex:1;}
+.post-footer{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}
+.author{display:flex;align-items:center;gap:8px;}
+.author-avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#07080F;}
+.author-name{font-size:.75rem;color:var(--muted);}
+.read-time{font-size:.72rem;color:var(--muted);background:var(--bg3);padding:3px 9px;border-radius:6px;}
+
+/* ---------- FEATURED STRIP ---------- */
+.strip{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.strip-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+.strip-item{padding:32px 28px;border-right:1px solid var(--border);transition:background .2s;}
+.strip-item:last-child{border-right:none;}
+.strip-item:hover{background:var(--bg3);}
+.strip-icon{font-size:1.8rem;margin-bottom:14px;}
+.strip-item h3{font-family:var(--font-head);font-size:1rem;font-weight:700;margin-bottom:6px;}
+.strip-item p{font-size:.8rem;color:var(--muted);line-height:1.55;}
+
+/* ---------- TRENDING ---------- */
+.trending-list{display:flex;flex-direction:column;gap:0;}
+.trend-item{display:flex;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid var(--border);transition:all .2s;cursor:pointer;}
+.trend-item:last-child{border-bottom:none;}
+.trend-item:hover .trend-title{color:var(--accent);}
+.trend-num{font-family:var(--font-head);font-size:2rem;font-weight:800;color:var(--border);min-width:48px;}
+.trend-body{flex:1;}
+.trend-title{font-family:var(--font-head);font-size:1rem;font-weight:700;margin-bottom:4px;transition:color .2s;}
+.trend-meta{font-size:.78rem;color:var(--muted);}
+.trend-views{font-size:.75rem;color:var(--muted);background:var(--bg3);padding:4px 10px;border-radius:6px;white-space:nowrap;}
+
+/* ---------- NEWSLETTER ---------- */
+.newsletter{background:linear-gradient(135deg,#0A0E22,#0A1A1A);border:1px solid var(--border);border-radius:20px;padding:60px 5%;text-align:center;position:relative;overflow:hidden;}
+.nl-glow{position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:400px;height:200px;background:radial-gradient(ellipse, rgba(0,207,255,.12), transparent 70%);}
+.newsletter h2{font-family:var(--font-head);font-size:2rem;font-weight:800;margin-bottom:12px;letter-spacing:-.03em;}
+.newsletter p{color:var(--muted);margin-bottom:32px;font-size:.95rem;}
+.nl-form{display:flex;gap:12px;max-width:480px;margin:0 auto;flex-wrap:wrap;}
+.nl-input{flex:1;min-width:220px;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:var(--font-body);font-size:.9rem;padding:13px 18px;border-radius:10px;outline:none;transition:border-color .2s;}
+.nl-input:focus{border-color:var(--accent);}
+.nl-input::placeholder{color:var(--muted);}
+.nl-btn{background:var(--accent);color:#07080F;font-family:var(--font-head);font-weight:700;font-size:.9rem;padding:13px 24px;border-radius:10px;border:none;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.nl-btn:hover{opacity:.85;transform:translateY(-1px);}
+
+/* ---------- CATEGORIES ---------- */
+.categories-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.cat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;align-items:center;gap:16px;transition:all .3s;cursor:pointer;}
+.cat-card:hover{border-color:rgba(0,207,255,.3);transform:translateY(-2px);}
+.cat-icon-wrap{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.ci-ai{background:rgba(0,229,160,.12);}
+.ci-web{background:rgba(0,207,255,.12);}
+.ci-cloud{background:rgba(123,97,255,.12);}
+.ci-sec{background:rgba(255,77,109,.12);}
+.ci-oss{background:rgba(255,184,0,.12);}
+.ci-linux{background:rgba(0,207,255,.08);}
+.cat-name{font-family:var(--font-head);font-weight:700;font-size:.95rem;}
+.cat-count{font-size:.78rem;color:var(--muted);margin-top:3px;}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 5% 30px;}
+.footer-inner{max-width:1180px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.footer-brand .logo{font-size:1.3rem;margin-bottom:16px;}
+.footer-brand p{font-size:.85rem;color:var(--muted);line-height:1.65;max-width:280px;}
+.footer-col h4{font-family:var(--font-head);font-weight:700;font-size:.9rem;margin-bottom:16px;color:var(--text);}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:10px;}
+.footer-col ul li a{font-size:.83rem;color:var(--muted);transition:color .2s;}
+.footer-col ul li a:hover{color:var(--accent);}
+.social-row{display:flex;gap:12px;margin-top:20px;}
+.social-btn{width:38px;height:38px;border-radius:9px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:all .2s;cursor:pointer;}
+.social-btn:hover{border-color:var(--accent);color:var(--accent);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:28px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:.78rem;color:var(--muted);}
+.footer-bottom a{color:var(--accent);}
+
+/* ---------- BACK TO TOP ---------- */
+.back-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;background:var(--accent);color:#07080F;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer;opacity:0;transform:translateY(10px);transition:all .3s;z-index:99;}
+.back-top.show{opacity:1;transform:translateY(0);}
+.back-top:hover{transform:translateY(-3px);}
+
+/* ---------- DIVIDER ---------- */
+.divider{height:1px;background:var(--border);max-width:1180px;margin:0 auto;}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;}
+  .posts-grid{grid-template-columns:repeat(2,1fr);}
+  .strip-inner{grid-template-columns:repeat(2,1fr);}
+  .strip-item:nth-child(2){border-right:none;}
+  .strip-item:nth-child(3){border-top:1px solid var(--border);}
+  .categories-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+}
+@media(max-width:560px){
+  .posts-grid{grid-template-columns:1fr;}
+  .categories-grid{grid-template-columns:1fr;}
+  .strip-inner{grid-template-columns:1fr;}
+  .strip-item{border-right:none;border-bottom:1px solid var(--border);}
+  .hero h1{font-size:2rem;}
+  .footer-top{grid-template-columns:1fr;}
+  .hero-stats{gap:20px;}
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .7s ease both;}
+.delay-1{animation-delay:.1s}
+.delay-2{animation-delay:.2s}
+.delay-3{animation-delay:.3s}
+.delay-4{animation-delay:.4s}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Trendyoo<span>Tech</span></div>
+    <ul class="nav-links">
+      <li><a href="#latest">Latest</a></li>
+      <li><a href="#trending">Trending</a></li>
+      <li><a href="#categories">Topics</a></li>
+      <li><a href="#newsletter">Newsletter</a></li>
+    </ul>
+    <a href="#newsletter" class="nav-cta">Subscribe Free</a>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#latest">Latest Posts</a>
+  <a href="#trending">Trending</a>
+  <a href="#categories">Topics</a>
+  <a href="#newsletter">Newsletter</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="fade-up">
+      <div class="hero-tag">🚀 Tech News &amp; Insights</div>
+      <h1>Your Daily<br/><span class="line-accent">Tech Universe</span><br/>Starts Here</h1>
+      <p class="hero-desc">Deep dives into AI, Web Development, Cloud Computing, Cybersecurity and Open Source — written for developers who love to learn.</p>
+      <div class="hero-btns">
+        <a href="#latest" class="btn-primary">Read Latest Posts</a>
+        <a href="#categories" class="btn-secondary">Browse Topics</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Articles Published</div>
+        </div>
+        <div>
+          <div class="stat-num">10K+</div>
+          <div class="stat-label">Monthly Readers</div>
+        </div>
+        <div>
+          <div class="stat-num">6</div>
+          <div class="stat-label">Tech Topics</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-featured fade-up delay-2">
+      <div class="feat-img">
+        <div class="feat-img-pattern"></div>
+        <div class="feat-img-icon">🤖</div>
+      </div>
+      <div class="feat-body">
+        <div class="feat-meta">
+          <span class="tag tag-ai">AI &amp; ML</span>
+          <span class="feat-date">May 14, 2025</span>
+        </div>
+        <h2>How Large Language Models Are Changing the Way We Write Code</h2>
+        <p>From GitHub Copilot to Claude — AI coding assistants have gone from novelty to necessity. Here's what every developer needs to know.</p>
+        <a href="#" class="read-more">Read Full Article</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATEGORY STRIP ===== -->
+<div class="strip">
+  <div class="strip-inner">
+    <div class="strip-item">
+      <div class="strip-icon">🧠</div>
+      <h3>Artificial Intelligence</h3>
+      <p>ML models, LLMs, neural networks and the future of intelligent systems.</p>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">🌐</div>
+      <h3>Web Development</h3>
+      <p>Frontend, backend, full-stack — frameworks, tools and best practices.</p>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">☁️</div>
+      <h3>Cloud &amp; DevOps</h3>
+      <p>AWS, GCP, Azure, Docker, Kubernetes — scale with confidence.</p>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">🔒</div>
+      <h3>Cybersecurity</h3>
+      <p>Threats, defenses, privacy and everything in between.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LATEST POSTS ===== -->
+<section id="latest">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Latest <span>Posts</span></div>
+        <div class="section-sub">Fresh articles published every week</div>
+      </div>
+      <a href="#" class="view-all">View All →</a>
+    </div>
+    <div class="posts-grid">
+
+      <div class="post-card">
+        <div class="post-thumb thumb-web">
+          <div class="thumb-pattern"></div>🌐
+        </div>
+        <div class="post-body">
+          <div class="post-meta">
+            <span class="tag tag-web">Web Dev</span>
+            <span class="post-date">May 12, 2025</span>
+          </div>
+          <h3>React vs Vue vs Svelte in 2025: Which Framework Should You Learn?</h3>
+          <p>The JavaScript framework wars are still raging. We compare the top three choices on performance, DX, and job market demand.</p>
+          <div class="post-footer">
+            <div class="author">
+              <div class="author-avatar">TT</div>
+              <div class="author-name">TrendyooTech</div>
+            </div>
+            <span class="read-time">6 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-thumb thumb-cloud">
+          <div class="thumb-pattern"></div>☁️
+        </div>
+        <div class="post-body">
+          <div class="post-meta">
+            <span class="tag tag-cloud">Cloud</span>
+            <span class="post-date">May 10, 2025</span>
+          </div>
+          <h3>Docker 101: From Zero to Running Containers in Under 30 Minutes</h3>
+          <p>Containers changed modern development forever. This beginner-friendly guide gets you running your first container fast.</p>
+          <div class="post-footer">
+            <div class="author">
+              <div class="author-avatar">TT</div>
+              <div class="author-name">TrendyooTech</div>
+            </div>
+            <span class="read-time">8 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-thumb thumb-sec">
+          <div class="thumb-pattern"></div>🔒
+        </div>
+        <div class="post-body">
+          <div class="post-meta">
+            <span class="tag tag-sec">Security</span>
+            <span class="post-date">May 8, 2025</span>
+          </div>
+          <h3>10 Cybersecurity Habits Every Developer Must Have in 2025</h3>
+          <p>From secure coding practices to password hygiene — these non-negotiable habits protect you and your users.</p>
+          <div class="post-footer">
+            <div class="author">
+              <div class="author-avatar">TT</div>
+              <div class="author-name">TrendyooTech</div>
+            </div>
+            <span class="read-time">7 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-thumb thumb-ai">
+          <div class="thumb-pattern"></div>🧠
+        </div>
+        <div class="post-body">
+          <div class="post-meta">
+            <span class="tag tag-ai">AI &amp; ML</span>
+            <span class="post-date">May 6, 2025</span>
+          </div>
+          <h3>Understanding Transformer Architecture: A Visual Guide for Beginners</h3>
+          <p>The architecture behind every modern AI model explained with clear diagrams — no PhD required.</p>
+          <div class="post-footer">
+            <div class="author">
+              <div class="author-avatar">TT</div>
+              <div class="author-name">TrendyooTech</div>
+            </div>
+            <span class="read-time">10 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-thumb thumb-oss">
+          <div class="thumb-pattern"></div>🔓
+        </div>
+        <div class="post-body">
+          <div class="post-meta">
+            <span class="tag tag-oss">Open Source</span>
+            <span class="post-date">May 4, 2025</span>
+          </div>
+          <h3>Top 15 Open Source Projects Every Developer Should Know in 2025</h3>
+          <p>These are the tools that power the internet. From databases to developer tools — the essential open source list.</p>
+          <div class="post-footer">
+            <div class="author">
+              <div class="author-avatar">TT</div>
+              <div class="author-name">TrendyooTech</div>
+            </div>
+            <span class="read-time">5 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-thumb thumb-linux">
+          <div class="thumb-pattern"></div>🐧
+        </div>
+        <div class="post-body">
+          <div class="post-meta">
+            <span class="tag tag-web">Linux</span>
+            <span class="post-date">May 2, 2025</span>
+          </div>
+          <h3>Linux Commands Every Developer Must Know — A Complete Cheat Sheet</h3>
+          <p>Master the terminal. From file management to process control — these commands will save you hours every week.</p>
+          <div class="post-footer">
+            <div class="author">
+              <div class="author-avatar">TT</div>
+              <div class="author-name">TrendyooTech</div>
+            </div>
+            <span class="read-time">9 min read</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== TRENDING ===== -->
+<section id="trending">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-title">🔥 <span>Trending</span> This Week</div>
+        <div class="section-sub">Most read articles on TrendyooTech</div>
+      </div>
+    </div>
+    <div class="trending-list">
+      <div class="trend-item">
+        <div class="trend-num">01</div>
+        <div class="trend-body">
+          <div class="trend-title">Python vs JavaScript: Which One Should You Learn First in 2025?</div>
+          <div class="trend-meta"><span class="tag tag-web">Web Dev</span> &nbsp;·&nbsp; Apr 28, 2025</div>
+        </div>
+        <div class="trend-views">🔥 12.4K views</div>
+      </div>
+      <div class="trend-item">
+        <div class="trend-num">02</div>
+        <div class="trend-body">
+          <div class="trend-title">How to Build Your First REST API with Node.js and Express — Step by Step</div>
+          <div class="trend-meta"><span class="tag tag-web">Web Dev</span> &nbsp;·&nbsp; Apr 25, 2025</div>
+        </div>
+        <div class="trend-views">🔥 9.8K views</div>
+      </div>
+      <div class="trend-item">
+        <div class="trend-num">03</div>
+        <div class="trend-body">
+          <div class="trend-title">AWS Free Tier: What You Get, What You Don't, and How to Not Get Billed</div>
+          <div class="trend-meta"><span class="tag tag-cloud">Cloud</span> &nbsp;·&nbsp; Apr 22, 2025</div>
+        </div>
+        <div class="trend-views">📈 8.1K views</div>
+      </div>
+      <div class="trend-item">
+        <div class="trend-num">04</div>
+        <div class="trend-body">
+          <div class="trend-title">Git &amp; GitHub Complete Beginner Guide: From First Commit to Pull Request</div>
+          <div class="trend-meta"><span class="tag tag-oss">Open Source</span> &nbsp;·&nbsp; Apr 19, 2025</div>
+        </div>
+        <div class="trend-views">📈 7.5K views</div>
+      </div>
+      <div class="trend-item">
+        <div class="trend-num">05</div>
+        <div class="trend-body">
+          <div class="trend-title">What is Prompt Engineering? A Practical Guide for Developers</div>
+          <div class="trend-meta"><span class="tag tag-ai">AI &amp; ML</span> &nbsp;·&nbsp; Apr 15, 2025</div>
+        </div>
+        <div class="trend-views">📈 6.9K views</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section id="newsletter" style="padding:60px 5%;">
+  <div class="section-inner">
+    <div class="newsletter">
+      <div class="nl-glow"></div>
+      <h2>Stay Ahead of the Curve 🚀</h2>
+      <p>Get the best tech articles, tutorials and tools delivered to your inbox every week. No spam, ever.</p>
+      <div class="nl-form">
+        <input class="nl-input" type="email" placeholder="Enter your email address"/>
+        <button class="nl-btn" onclick="subscribeNewsletter()">Subscribe Free →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section id="categories">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Browse by <span>Topic</span></div>
+        <div class="section-sub">Find articles in your area of interest</div>
+      </div>
+    </div>
+    <div class="categories-grid">
+      <div class="cat-card">
+        <div class="cat-icon-wrap ci-ai">🧠</div>
+        <div>
+          <div class="cat-name">Artificial Intelligence</div>
+          <div class="cat-count">14 articles</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon-wrap ci-web">🌐</div>
+        <div>
+          <div class="cat-name">Web Development</div>
+          <div class="cat-count">18 articles</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon-wrap ci-cloud">☁️</div>
+        <div>
+          <div class="cat-name">Cloud &amp; DevOps</div>
+          <div class="cat-count">10 articles</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon-wrap ci-sec">🔒</div>
+        <div>
+          <div class="cat-name">Cybersecurity</div>
+          <div class="cat-count">8 articles</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon-wrap ci-oss">🔓</div>
+        <div>
+          <div class="cat-name">Open Source</div>
+          <div class="cat-count">7 articles</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon-wrap ci-linux">🐧</div>
+        <div>
+          <div class="cat-name">Linux &amp; Terminal</div>
+          <div class="cat-count">6 articles</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Trendyoo<span>Tech</span></div>
+        <p>Your go-to source for tech knowledge — from beginner tutorials to advanced deep dives. Built with ❤️ for developers by developers.</p>
+        <div class="social-row">
+          <div class="social-btn" title="Twitter">𝕏</div>
+          <div class="social-btn" title="GitHub">⌨</div>
+          <div class="social-btn" title="LinkedIn">in</div>
+          <div class="social-btn" title="YouTube">▶</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Topics</h4>
+        <ul>
+          <li><a href="#">Artificial Intelligence</a></li>
+          <li><a href="#">Web Development</a></li>
+          <li><a href="#">Cloud &amp; DevOps</a></li>
+          <li><a href="#">Cybersecurity</a></li>
+          <li><a href="#">Open Source</a></li>
+          <li><a href="#">Linux</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Latest Posts</a></li>
+          <li><a href="#">Trending</a></li>
+          <li><a href="#">Newsletter</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Write For Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <a href="#">TrendyooTech</a> · trendyootech.in · All rights reserved.</p>
+      <p>Made with ❤️ in India 🇮🇳</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+window.addEventListener('scroll',function(){
+  document.getElementById('backTop').classList.toggle('show', window.scrollY > 400);
+});
+function subscribeNewsletter(){
+  const input = document.querySelector('.nl-input');
+  if(input.value && input.value.includes('@')){
+    alert('🎉 Thank you for subscribing! Welcome to TrendyooTech.');
+    input.value='';
+  } else {
+    alert('Please enter a valid email address.');
+  }
+}
+</script>
+</body>
+</html>
